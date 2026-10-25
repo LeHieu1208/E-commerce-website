@@ -1,0 +1,24 @@
+/* Trang danh sách / tìm kiếm sản phẩm (tách từ App.css) */
+.list-page { padding-block: 32px 56px; }
+.list-search { display: flex; gap: 8px; margin-bottom: 24px; }
+.list-search input { flex: 1; padding: 10px 14px; border: 1px solid var(--border-strong); border-radius: var(--radius); font-size: 14px; }
+.list-search button { padding: 10px 18px; border: 0; border-radius: var(--radius); background: var(--coral); color: #fff; font-weight: 600; cursor: pointer; }
+.list-title { margin: 0 0 20px; font-size: 22px; }
+.category-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.category-chip { padding: 7px 14px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--paper); color: var(--text-secondary); font-size: 13px; font-weight: 600; }
+.category-chip.active, .category-chip:hover { border-color: var(--coral); background: var(--coral); color: #fff; }
+.list-category-header { margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid var(--line); }
+.list-category-header h2 { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 18px; }
+.list-category-header i { color: var(--coral); }
+.list-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+.list-card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper); color: inherit; }
+.list-card:hover { box-shadow: 0 9px 24px rgba(11,26,56,.18); }
+.list-card-image { position: relative; height: 140px; display: flex; align-items: center; justify-content: center; background: var(--coral-light); color: var(--coral); font-size: 40px; }
+.list-card-image img { width: 100%; height: 100%; object-fit: cover; }
+.product-tag { position: absolute; top: 8px; left: 8px; z-index: 1; padding: 2px 8px; border-radius: 4px; background: var(--amber); color: #fff; font-size: 11px; font-weight: 600; }
+.list-card-info { padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.list-card-name { margin: 0; min-height: 38px; font-size: 14px; font-weight: 600; }
+.list-card-price { display: flex; align-items: baseline; gap: 8px; }
+.list-card-price .price { color: var(--coral); font-weight: 700; }
+.list-card-price .price-old { color: var(--muted); font-size: 12px; text-decoration: line-through; }
+.list-card-rating { display: flex; align-items: center; gap: 4px; color: var(--text-secondary); font-size: 12px; }

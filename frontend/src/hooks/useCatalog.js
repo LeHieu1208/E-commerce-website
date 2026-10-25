@@ -18,7 +18,17 @@ export function useCatalog() {
                 setError(reason.message);
             }
         });
-        return () => controller.abort();
+        // apiRequest phát 'cart:changed' kèm số lượng mới sau khi thêm/sửa/xóa giỏ hàng hoặc đặt hàng.
+        const onCartChanged = (event) => {
+            const count = event.detail && event.detail.count;
+            if (typeof count === 'number')
+                setCatalog((current) => (current ? { ...current, cartCount: count } : current));
+        };
+        window.addEventListener('cart:changed', onCartChanged);
+        return () => {
+            window.removeEventListener('cart:changed', onCartChanged);
+            controller.abort();
+        };
     }, []);
     return { catalog, error };
 }

@@ -12,5 +12,15 @@ export async function apiRequest(url, init = {}) {
     if (!response.ok) {
         throw new Error(data && 'message' in data ? data.message || 'Yêu cầu không thành công.' : 'Yêu cầu không thành công.');
     }
+    const method = (init.method || 'GET').toUpperCase();
+    if (method !== 'GET') {
+        let count = null;
+        if (url.startsWith('/api/cart') && data && typeof data.count === 'number')
+            count = data.count;
+        else if (url.startsWith('/api/checkout'))
+            count = 0;
+        if (count !== null)
+            window.dispatchEvent(new CustomEvent('cart:changed', { detail: { count } }));
+    }
     return data;
 }

@@ -1,0 +1,9 @@
+/* Gợi ý tìm kiếm tức thì ở header (tách từ App.css) */
+.search { position: relative; }
+.search-results { position: absolute; top: calc(100% + 6px); left: 0; right: 0; z-index: 30; display: none; overflow: hidden; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 10px 24px rgba(11,26,56,.18); }
+.search-results.show { display: block; }
+.search-result-item { display: flex; flex-direction: column; gap: 2px; padding: 10px 14px; border-bottom: 1px solid var(--line); color: var(--ink); }
+.search-result-item:last-child { border-bottom: 0; }
+.search-result-item:hover { background: var(--coral-light); }
+.search-result-item strong { font-size: 13px; }
+.search-result-item span { color: var(--text-secondary); font-size: 12px; }

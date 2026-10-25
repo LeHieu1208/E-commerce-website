@@ -1,0 +1,5 @@
+/* Admin bổ sung (tách từ App.css) */
+.prod-cell { display: flex; align-items: center; gap: 10px; }
+.prod-cell img, .prod-cell .noimg { width: 36px; height: 36px; flex: 0 0 auto; border-radius: 6px; object-fit: cover; background: var(--surface-0); display: grid; place-items: center; color: var(--muted); }
+.quick-ranges { display: inline-flex; gap: 12px; margin-left: 8px; }
+.quick-ranges .text-link { border: 0; background: transparent; cursor: pointer; }

@@ -1,0 +1,16 @@
+/* Chi tiết sản phẩm bổ sung (tách từ App.css) */
+.breadcrumb { margin-bottom: 18px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--text-secondary); font-size: 13px; }
+.breadcrumb a:hover { color: var(--coral); }
+.breadcrumb .current { color: var(--text-primary); font-weight: 600; }
+.detail-visual { position: relative; }
+.detail-discount { top: 14px; left: 14px; font-size: 12px; padding: 5px 10px; }
+.saving-badge { margin-left: 10px; padding: 3px 8px; border-radius: 4px; background: var(--coral-light); color: var(--coral); font-size: 12px; font-weight: 700; vertical-align: middle; }
+.stock-info { margin-top: 14px; display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+.stock-info.in-stock { color: #1b8a3b; }
+.stock-info.out-stock { color: #b3261e; }
+.detail-buy button:disabled, .detail-buy input:disabled { opacity: .5; cursor: not-allowed; }
+.detail-secondary { margin-top: 14px; display: flex; align-items: center; gap: 18px; }
+.detail-secondary .wishlist-action { margin-top: 0; }
+.detail-button { height: 34px; padding: 0 10px; display: inline-flex; align-items: center; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface-0); font-size: 11px; font-weight: 700; white-space: nowrap; }
+.detail-button:hover { border-color: var(--coral); background: var(--coral); color: #fff; }
+.product-actions { flex-wrap: wrap; }

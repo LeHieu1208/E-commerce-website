@@ -1,18 +1,19 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// https://vite.dev/config/
+// Chỉ proxy những gì thật sự là backend. Các đường dẫn trang như /auth, /products,
+// /cart... KHÔNG được proxy: nếu proxy, Spring sẽ trả index.html đã build cũ
+// thay vì bản Vite đang chạy.
+const backend = 'http://localhost:8080'
 
 export default defineConfig({
   plugins: [react()],
   server: {
+    port: 5173,
     proxy: {
-      '/api': 'http://localhost:8080',
-      '/products': 'http://localhost:8080',
-      '/cart': 'http://localhost:8080',
-      '/wishlist': 'http://localhost:8080',
-      '/auth': 'http://localhost:8080',
-      '/logout': 'http://localhost:8080',
+      '/api': backend,
+      '/uploads': backend,
+      '/images': backend,
     },
   },
   build: {
