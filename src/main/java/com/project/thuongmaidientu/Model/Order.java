@@ -62,6 +62,11 @@ public class Order {
     @Column(name = "discount_amount", nullable = false, precision = 12, scale = 2)
     private BigDecimal discountAmount = BigDecimal.ZERO;
 
+    // Mã voucher nội bộ đã áp dụng (chỉ để đối soát/hoàn lượt khi hủy). Số tiền thật đã giảm nằm ở discountAmount,
+    // nên đổi hay xóa voucher sau này không làm lệch đơn cũ.
+    @Column(name = "voucher_code", length = 50)
+    private String voucherCode;
+
     @Column(name = "total_amount", nullable = false, precision = 12, scale = 2)
     private BigDecimal totalAmount;
 
@@ -186,6 +191,8 @@ public class Order {
     public void setShippingFee(BigDecimal shippingFee) { this.shippingFee = shippingFee; }
     public BigDecimal getDiscountAmount() { return discountAmount; }
     public void setDiscountAmount(BigDecimal discountAmount) { this.discountAmount = discountAmount; }
+    public String getVoucherCode() { return voucherCode; }
+    public void setVoucherCode(String voucherCode) { this.voucherCode = voucherCode; }
     public BigDecimal getTotalAmount() { return totalAmount; }
     public void setTotalAmount(BigDecimal totalAmount) { this.totalAmount = totalAmount; }
     public String getStatus() { return status; }

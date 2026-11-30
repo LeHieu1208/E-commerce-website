@@ -46,7 +46,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/catalog/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/catalog/products/*/rating").authenticated()
                         .requestMatchers("/api/auth/**").permitAll()
-                        .requestMatchers("/api/cart/**", "/api/wishlist/**", "/api/profile/**", "/api/checkout/**").authenticated()
+                        .requestMatchers("/api/cart/**", "/api/wishlist/**", "/api/profile/**", "/api/checkout/**",
+                                "/api/vouchers/**").authenticated()
                         // Webhook nhận thông báo chuyển khoản từ bên thứ 3 (Casso/SePay...)
                         // KHÔNG được yêu cầu JWT vì bên gọi không phải trình duyệt người dùng
                         .requestMatchers("/api/payment/webhook").permitAll()

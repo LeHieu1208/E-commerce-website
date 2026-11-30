@@ -46,7 +46,8 @@ public class CheckoutApiController {
         User user = currentUser(session);
         try {
             Order order = orderService.placeOrder(session, user, request.fullName(), request.phone(),
-                    request.address(), request.note(), request.lat(), request.lng(), request.paymentMethod());
+                    request.address(), request.note(), request.lat(), request.lng(), request.paymentMethod(),
+                    request.voucherCode());
             return ResponseEntity.ok(toOrderResponse(order));
         } catch (IllegalArgumentException | IllegalStateException exception) {
             return ResponseEntity.badRequest().body(new MessageResponse(exception.getMessage()));
@@ -75,7 +76,8 @@ public class CheckoutApiController {
                 order.getPaymentMethod(), order.getPaid(), order.getPaidAt(), order.getStatus(), order.getTotalAmount(),
                 order.getCreatedAt(), items, "TRANSFER".equals(order.getPaymentMethod())
                         ? orderService.buildVietQrUrl(order) : null,
-                orderService.getBankId(), orderService.getBankAccountNo(), orderService.getBankAccountName());
+                orderService.getBankId(), orderService.getBankAccountNo(), orderService.getBankAccountName(),
+                order.getDiscountAmount(), order.getVoucherCode());
     }
 
     private static CheckoutLine toCheckoutLine(CartItem item) {
@@ -89,7 +91,7 @@ public class CheckoutApiController {
     }
 
     public record PlaceOrderRequest(String fullName, String phone, String address, String note,
-                                    Double lat, Double lng, String paymentMethod) { }
+                                    Double lat, Double lng, String paymentMethod, String voucherCode) { }
     public record CheckoutLine(Long productId, String name, String imageUrl, BigDecimal price, Integer quantity) { }
     public record Recipient(String fullName, String phone, String address) { }
     public record CheckoutView(List<CheckoutLine> items, BigDecimal subtotal, Recipient recipient) { }
@@ -97,6 +99,7 @@ public class CheckoutApiController {
     public record OrderResponse(String orderCode, String fullName, String phone, String address,
                                String paymentMethod, Boolean paid, LocalDateTime paidAt, String status,
                                BigDecimal totalAmount, LocalDateTime createdAt, List<OrderLine> items,
-                               String qrUrl, String bankId, String bankAccountNo, String bankAccountName) { }
+                               String qrUrl, String bankId, String bankAccountNo, String bankAccountName,
+                               BigDecimal discountAmount, String voucherCode) { }
     public record MessageResponse(String message) { }
 }

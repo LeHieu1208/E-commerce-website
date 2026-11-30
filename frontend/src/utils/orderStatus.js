@@ -8,3 +8,20 @@ export const statusLabels = {
     DA_HUY: 'Đã hủy',
 };
 export const statusList = Object.keys(statusLabels);
+
+export const nextStatuses = {
+    CHO_XAC_NHAN: ['DA_XAC_NHAN', 'DA_HUY'],
+    CHO_THANH_TOAN: ['DA_THANH_TOAN', 'DA_HUY'],
+    DA_THANH_TOAN: ['DA_XAC_NHAN', 'DA_HUY'],
+    DA_XAC_NHAN: ['DANG_GIAO', 'DA_HUY'],
+    DANG_GIAO: ['HOAN_THANH', 'DA_HUY'],
+    HOAN_THANH: [],
+    DA_HUY: [],
+};
+
+export function statusOptions(current) {
+    return [current, ...(nextStatuses[current] ?? [])];
+}
+export function isFinalStatus(status) {
+    return (nextStatuses[status] ?? []).length === 0;
+}

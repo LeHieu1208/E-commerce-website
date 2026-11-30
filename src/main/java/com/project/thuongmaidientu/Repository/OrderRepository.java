@@ -18,6 +18,9 @@ public interface OrderRepository extends JpaRepository<Order, Long> {
     List<Order> findByUserOrderByCreatedAtDesc(User user);
     boolean existsByTransactionRef(String transactionRef);
 
+    /** Số lần một khách đã dùng 1 voucher (bỏ qua đơn đã hủy) - phục vụ luật mỗi khách chỉ dùng mỗi voucher 1 lần. */
+    long countByUserAndVoucherCodeAndStatusNot(User user, String voucherCode, String status);
+    
     /** Khóa dòng đơn hàng (SELECT ... FOR UPDATE): webhook, job hết hạn và admin không thể đổi trạng thái cùng lúc. */
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT o FROM com.project.thuongmaidientu.Model.Order o WHERE o.id = :id")

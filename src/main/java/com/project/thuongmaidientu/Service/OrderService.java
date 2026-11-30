@@ -60,6 +60,7 @@ public class OrderService {
     private final OrderRepository orderRepository;
     private final CartService cartService;
     private final InventoryService inventoryService;
+    private final VoucherService voucherService;
 
     @Value("${payment.webhook.secret:}")
     private String webhookSecret;
@@ -76,21 +77,34 @@ public class OrderService {
     @Value("${payment.bank.account-name:SHOPMART JSC}")
     private String bankAccountName;
 
-    public OrderService(OrderRepository orderRepository, CartService cartService, InventoryService inventoryService) {
+    public OrderService(OrderRepository orderRepository, CartService cartService, InventoryService inventoryService,
+                        VoucherService voucherService) {
         this.orderRepository = orderRepository;
         this.cartService = cartService;
         this.inventoryService = inventoryService;
+        this.voucherService = voucherService;
     }
 
     // ---------- Tạo đơn hàng từ giỏ hàng ----------
+    /** Giữ chữ ký cũ (không voucher) cho các nơi đã gọi sẵn: giao diện Thymeleaf cũ, các test hiện có. */
     @Transactional
     public Order placeOrder(HttpSession session, User user, String fullName, String phone, String address,
                              String note, Double lat, Double lng, String paymentMethod) {
+        return placeOrder(session, user, fullName, phone, address, note, lat, lng, paymentMethod, null);
+    }
+
+    @Transactional
+    public Order placeOrder(HttpSession session, User user, String fullName, String phone, String address,
+                             String note, Double lat, Double lng, String paymentMethod, String voucherCode) {
 
         List<CartItem> cartItems = cartService.getItems(session);
         if (cartItems.isEmpty()) {
             throw new IllegalStateException("Giỏ hàng của bạn đang trống");
         }
+
+        // Dùng voucher TRƯỚC khi trừ kho: voucher sai/hết lượt thì báo lỗi ngay mà chưa đụng tới kho. Lượt dùng
+        // được trừ trong chính transaction này nên nếu bước sau lỗi (hết hàng...) thì tự rollback theo.
+        VoucherService.VoucherResult voucherResult = voucherService.redeem(voucherCode, user, cartItems);
 
         String normalizedMethod = "TRANSFER".equalsIgnoreCase(paymentMethod) ? "TRANSFER" : "COD";
         String status = "TRANSFER".equals(normalizedMethod) ? CHO_THANH_TOAN : CHO_XAC_NHAN;
@@ -132,11 +146,12 @@ public class OrderService {
             }
 
             BigDecimal shippingFee = BigDecimal.ZERO; // hiện miễn phí ship, có thể tính theo địa chỉ sau này
-            BigDecimal discount = BigDecimal.ZERO;    // chỗ để gắn mã giảm giá sau này
+            BigDecimal discount = voucherResult != null ? voucherResult.discountAmount() : BigDecimal.ZERO;
 
             order.setItemsSubtotal(subtotal);
             order.setShippingFee(shippingFee);
             order.setDiscountAmount(discount);
+            order.setVoucherCode(voucherResult != null ? voucherResult.voucher().getCode() : null);
             order.setTotalAmount(subtotal.add(shippingFee).subtract(discount));
 
             Order saved = orderRepository.save(order);
@@ -222,6 +237,8 @@ public class OrderService {
                         inventoryService.restoreStockInCurrentTransaction(item.getProduct().getId(), item.getQuantity());
                     }
                 }
+                // Đơn hủy thì trả lại lượt dùng voucher để người khác (hoặc chính khách) dùng tiếp
+                if (order.getVoucherCode() != null) voucherService.release(order.getVoucherCode());
             }
             default -> { }
         }

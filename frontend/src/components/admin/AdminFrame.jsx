@@ -4,6 +4,7 @@ const adminNav = [
     { path: '/admin/products', label: 'Sản phẩm', icon: 'ti-package' },
     { path: '/admin/categories', label: 'Danh mục', icon: 'ti-category' },
     { path: '/admin/banners', label: 'Quảng cáo', icon: 'ti-ad-2' },
+    { path: '/admin/vouchers', label: 'Mã giảm giá', icon: 'ti-ticket' },
     { path: '/admin/revenue', label: 'Doanh thu', icon: 'ti-chart-bar' },
 ];
 function AdminFrame({ children, title, error }) {
